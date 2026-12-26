@@ -9,8 +9,6 @@ export class TeamsQueryDto {
   @Transform(({ value }: { value: unknown }) =>
     value === '' ? undefined : value,
   )
-  @IsEnum(Department, {
-    message: `Department must be one of: ${Object.values(Department).join(', ')}`,
-  })
+  @IsEnum(Department)
   department?: Department;
 }

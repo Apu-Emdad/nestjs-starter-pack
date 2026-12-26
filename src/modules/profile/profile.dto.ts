@@ -19,12 +19,9 @@ export class UpdateProfileDto {
     description: '3 to 30 characters: a-z, 0-9, _ and -. Stored lowercase.',
   })
   @Transform(toLowerTrimmed)
-  @IsString({ message: 'Username must be a string' })
-  @IsNotEmpty({ message: 'Username is required' })
-  @Matches(/^[a-z0-9_-]{3,30}$/, {
-    message:
-      'Username must be 3 to 30 characters and use only letters, numbers, _ or -',
-  })
+  @IsString()
+  @IsNotEmpty()
+  @Matches(/^[a-z0-9_-]{3,30}$/)
   userName: string;
 
   @ApiProperty({
@@ -32,24 +29,22 @@ export class UpdateProfileDto {
     description: 'A new email has to be verified again.',
   })
   @Transform(toLowerTrimmed)
-  @IsNotEmpty({ message: 'Email is required' })
-  @IsEmail({}, { message: 'Email must be a valid email address' })
-  @MaxLength(254, { message: 'Email must be at most 254 characters' })
+  @IsNotEmpty()
+  @IsEmail()
+  @MaxLength(254)
   email: string;
 }
 
 export class ChangePasswordDto {
   @ApiProperty({ example: '12345678' })
-  @IsString({ message: 'Current password must be a string' })
-  @IsNotEmpty({ message: 'Current password is required' })
-  @MaxLength(128, {
-    message: 'Current password must be at most 128 characters',
-  })
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(128)
   currentPassword: string;
 
   @ApiProperty({ example: 'correct-horse-battery', minLength: 8 })
-  @IsString({ message: 'New password must be a string' })
-  @MinLength(8, { message: 'New password must be at least 8 characters' })
-  @MaxLength(128, { message: 'New password must be at most 128 characters' })
+  @IsString()
+  @MinLength(8)
+  @MaxLength(128)
   newPassword: string;
 }

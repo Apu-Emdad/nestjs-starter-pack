@@ -15,7 +15,7 @@ import { toBoolean } from '../../common/utils/to-boolean.util.js';
 export class UsersQueryDto {
   @ApiPropertyOptional({ description: 'Search by user name or email' })
   @IsOptional()
-  @IsString({ message: 'Search must be a string' })
+  @IsString()
   search?: string;
 
   @ApiPropertyOptional({ enum: Object.values(ROLE) })
@@ -23,29 +23,27 @@ export class UsersQueryDto {
   @Transform(({ value }: { value: unknown }) =>
     value === '' ? undefined : value,
   )
-  @IsIn(Object.values(ROLE), {
-    message: `Role must be one of: ${Object.values(ROLE).join(', ')}`,
-  })
+  @IsIn(Object.values(ROLE))
   role?: RoleName;
 
   @ApiPropertyOptional()
   @IsOptional()
   @Transform(toBoolean)
-  @IsBoolean({ message: 'isActive must be true or false' })
+  @IsBoolean()
   isActive?: boolean;
 
   @ApiPropertyOptional({ default: 1 })
   @IsOptional()
   @Type(() => Number)
-  @IsInt({ message: 'Page must be a whole number' })
-  @Min(1, { message: 'Page must be at least 1' })
+  @IsInt()
+  @Min(1)
   page?: number;
 
   @ApiPropertyOptional({ default: 10 })
   @IsOptional()
   @Type(() => Number)
-  @IsInt({ message: 'Page size must be a whole number' })
-  @Min(1, { message: 'Page size must be at least 1' })
-  @Max(100, { message: 'Page size must be at most 100' })
+  @IsInt()
+  @Min(1)
+  @Max(100)
   pageSize?: number;
 }
